@@ -299,3 +299,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #83b2ff;outline-offset:4p
 .services-cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px}
 @media(max-width:850px){.services-grid{grid-template-columns:1fr 1fr}.service-card:last-child{grid-column:span 2}}
 @media(max-width:640px){.services-section{padding:75px 0}.services-grid{grid-template-columns:1fr}.service-card:last-child{grid-column:auto}.service-card{min-height:285px}.service-price{font-size:20px}}
+
+
+/* Per-service order links */
+.service-order{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:17px;padding:10px 13px;border:1px solid #405b89;border-radius:6px;background:rgba(77,111,174,.13);color:#c7d8ff;font-size:11px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.service-order:hover{background:rgba(77,111,174,.28);border-color:#7c9edc;transform:translateY(-1px)}
