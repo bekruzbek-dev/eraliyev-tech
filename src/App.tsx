@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X, ExternalLink, GitFork, Star, Mail, Send, ChevronRight, Search, Download, Bot, Award } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X, ExternalLink, GitFork, Star, Mail, Send, ChevronRight, Search, Download, Bot, Award, Monitor, Cpu, HardDrive, Laptop, Keyboard, MousePointer2 } from "lucide-react";
 
 type Lang = "uz" | "en";
 type Project = { number: string; name: string; type: string; description: string; detail: string; tags: string[]; href: string; tone: string };
@@ -202,6 +202,33 @@ function App() {
         </motion.section>
 
         <section className="stack-section reveal-section" id="stack"><div className="section-wrap"><div className="section-kicker">{t.stackK}</div><div className="stack-heading"><h2>{t.stackH}</h2><p>{t.stackP}</p></div><div className="skill-grid">{skills.map((skill, i) => <motion.button type="button" className={selectedSkill === skill ? "skill-card skill-selected" : "skill-card"} key={skill} onClick={() => setSelectedSkill(skill)} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .045 }}><span className="skill-index">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={15} /></motion.button>)}</div><div className="skill-detail"><strong>{selectedSkill}</strong><span>{skillInfo[selectedSkill]}</span></div></div></section>
+
+        <section className="setup-section reveal-section" id="setup">
+          <div className="section-wrap">
+            <div className="section-kicker">03 / MY DEVELOPER SETUP</div>
+            <div className="setup-heading">
+              <div><h2>{lang === "uz" ? "Ish stolim." : "My workspace."}</h2><p>{lang === "uz" ? "G‘oyalarni kodga aylantiradigan kundalik ish muhitim." : "The workspace where I turn ideas into code."}</p></div>
+              <span className="setup-live"><i /> PERSONAL WORKSTATION</span>
+            </div>
+            <div className="setup-layout">
+              <motion.div className="setup-scene" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}>
+                <div className="setup-scene-glow" />
+                <div className="setup-monitor"><div className="setup-monitor-screen"><div className="setup-editor-top"><i/><i/><i/><span>workspace.tsx</span></div><div className="setup-editor-code"><b>const</b> developer = {"{"}<br/><span>  name:</span> <em>"Behruzbek"</em>,<br/><span>  role:</span> <em>"Full-stack"</em>,<br/><span>  focus:</span> <em>"Build & create"</em><br/>{"}"};<div className="setup-editor-glow" /></div></div><div className="setup-monitor-neck"/><div className="setup-monitor-base"/></div>
+                <div className="setup-pc"><div className="setup-pc-glass"><div className="setup-fan fan-one"/><div className="setup-fan fan-two"/><div className="setup-pc-line"/></div><div className="setup-pc-front"><i/><i/><i/></div></div>
+                <div className="setup-desk"><div className="setup-keyboard"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div><div className="setup-mouse"/></div>
+                <div className="setup-scene-caption"><span>FIG. 01</span><span>BUILD · TEST · DEPLOY</span><span>UZ / 2027</span></div>
+              </motion.div>
+              <div className="setup-specs">
+                <div className="setup-spec"><span className="setup-spec-icon"><Laptop/></span><div><small>DEVICE</small><strong>Acer Aspire E5-573G</strong><p>{lang === "uz" ? "Asosiy noutbuk" : "Primary laptop"}</p></div></div>
+                <div className="setup-spec"><span className="setup-spec-icon"><Cpu/></span><div><small>PROCESSOR</small><strong>Intel Core i3-5005U</strong><p>2.00 GHz · 5th Generation</p></div></div>
+                <div className="setup-spec"><span className="setup-spec-icon"><Monitor/></span><div><small>OPERATING SYSTEM</small><strong>Windows 11 Pro</strong><p>{lang === "uz" ? "64-bit operatsion tizim" : "64-bit operating system"}</p></div></div>
+                <div className="setup-spec"><span className="setup-spec-icon"><HardDrive/></span><div><small>STORAGE</small><strong>KingFast SSD</strong><p>{lang === "uz" ? "SSD xotira" : "Solid-state storage"}</p></div></div>
+                <div className="setup-tools"><span><Keyboard/> GIT & GITHUB</span><span><Code2/> NODE.JS</span><span><Terminal/> PYTHON</span><span><MousePointer2/> ANDROID STUDIO</span></div>
+                <p className="setup-note">{lang === "uz" ? "Bu — real foydalanayotgan qurilmam. Ko‘rinish konseptual 3D CSS illustratsiya; texnik ma’lumotlar bezak uchun o‘zgartirilmagan." : "This is my actual device. The workstation artwork is a conceptual CSS illustration; hardware details are kept factual."}</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="projects section-wrap reveal-section" id="projects"><div className="section-kicker">{t.workK}</div><div className="projects-heading"><h2>{t.workH}</h2><span className="project-count">{visibleProjects.length} — PROJECTS</span></div><div className="project-dashboard"><label className="project-search"><Search size={15}/><input value={projectSearch} onChange={event=>setProjectSearch(event.target.value)} placeholder="Search projects..." aria-label="Search projects"/></label><div className="project-filters">{categories.map(category=><button type="button" key={category} className={projectFilter===category?"filter-active":""} onClick={()=>setProjectFilter(category)}>{category}</button>)}</div></div><div className="project-list">{visibleProjects.map((project, i) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className={"project-art " + project.tone}><div className="art-orb" /><div className="art-symbol">{i === 0 ? <Layers3 /> : i === 1 ? <Globe2 /> : <Sparkles />}</div><span className="art-number">{project.number}</span></div><div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="project-link" onClick={() => setActiveProject(project)}>{t.details} <ChevronRight size={16} /></button></div></motion.article>)}</div></section>
 
