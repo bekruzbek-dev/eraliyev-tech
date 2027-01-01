@@ -9,170 +9,72 @@ type Project = { number: string; name: string; type: string; description: string
 const projects: Project[] = [
   {
     "number": "01",
-    "name": "7-MAKTAB",
-    "type": "Education platform",
-    "description": "Maktab uchun raqamli platforma: yangiliklar va boshqaruv.",
-    "detail": "Maktab uchun raqamli platforma: yangiliklar va boshqaruv.",
-    "tags": [
-      "React",
-      "Supabase",
-      "Cloudflare"
-    ],
-    "href": "https://maktab-tizim.bekruz219.workers.dev/",
-    "tone": "blue"
-  },
-  {
-    "number": "02",
-    "name": "ITEX EDU",
-    "type": "Learning ecosystem",
-    "description": "Ta’lim jarayonlarini raqamlashtirishga yo‘naltirilgan web loyiha.",
-    "detail": "Ta’lim jarayonlarini raqamlashtirishga yo‘naltirilgan web loyiha.",
-    "tags": [
-      "React",
-      "Web",
-      "Education"
-    ],
-    "href": "https://itex-edu.uz/",
-    "tone": "violet"
-  },
-  {
-    "number": "03",
-    "name": "OVOZ",
-    "type": "Technology concept",
-    "description": "O‘zbek tiliga ustuvorlik beradigan texnologik loyiha.",
-    "detail": "O‘zbek tiliga ustuvorlik beradigan texnologik loyiha.",
-    "tags": [
-      "Product",
-      "Uzbek-first",
-      "AI"
-    ],
-    "href": "https://ovoz.bekruz219.workers.dev/",
-    "tone": "cyan"
-  },
-  {
-    "number": "04",
-    "name": "McDonald’s Website",
-    "type": "Restaurant website concept",
-    "description": "Zamonaviy restoran web-sayti konsepti.",
-    "detail": "Zamonaviy restoran web-sayti konsepti.",
-    "tags": [
-      "React",
-      "Vite",
-      "Framer Motion"
-    ],
-    "href": "https://my-mcdonalds-website.bekruz219.workers.dev/",
-    "tone": "blue"
-  },
-  {
-    "number": "05",
-    "name": "QuickBite Eats",
-    "type": "Food ordering · Worker",
-    "description": "Restoran taomlarini ko‘rish va buyurtma berish uchun web loyiha.",
-    "detail": "Restoran taomlarini ko‘rish va buyurtma berish uchun web loyiha.",
-    "tags": [
-      "Restaurant",
-      "Ordering",
-      "Cloudflare"
-    ],
-    "href": "https://quickbite-eats.bekruz219.workers.dev/",
-    "tone": "violet"
-  },
-  {
-    "number": "06",
-    "name": "Restaurant Ordering App",
-    "type": "Restaurant ordering · Worker",
-    "description": "Restoran menyusi va buyurtma jarayonlari uchun web ilova.",
-    "detail": "Restoran menyusi va buyurtma jarayonlari uchun web ilova.",
-    "tags": [
-      "Restaurant",
-      "React",
-      "Cloudflare"
-    ],
-    "href": "https://restaurant-ordering-app.bekruz219.workers.dev/",
-    "tone": "cyan"
-  },
-  {
-    "number": "07",
-    "name": "Surprise Project",
-    "type": "Web experiment · Worker",
-    "description": "Cloudflare’da joylangan qo‘shimcha web loyiha.",
-    "detail": "Cloudflare’da joylangan qo‘shimcha web loyiha.",
-    "tags": [
-      "Web",
-      "Cloudflare",
-      "Experiment"
-    ],
-    "href": "https://surprise-project.bekruz219.workers.dev/",
-    "tone": "blue"
-  },
-  {
-    "number": "08",
-    "name": "Digital Menu Ordering System",
+    "name": "Raqamli Menyu Buyurtma Tizimi",
     "type": "Digital menu · Pages",
-    "description": "Raqamli menyu va buyurtma tizimi.",
-    "detail": "Raqamli menyu va buyurtma tizimi.",
+    "description": "Raqamli menyu va buyurtma berish tizimi.",
+    "detail": "Raqamli menyu va buyurtma berish tizimi.",
     "tags": [
       "Digital Menu",
       "Ordering",
-      "Cloudflare"
+      "Cloudflare Pages"
     ],
     "href": "https://digital-menu-ordering-system.pages.dev/",
     "tone": "violet"
   },
   {
-    "number": "09",
-    "name": "CafeFlow",
-    "type": "Cafe management · Pages",
-    "description": "Kafe jarayonlari uchun web platforma.",
-    "detail": "Kafe jarayonlari uchun web platforma.",
+    "number": "02",
+    "name": "Restoran Buyurtma Tizimi",
+    "type": "Restaurant ordering · Pages",
+    "description": "Restoran buyurtmalarini boshqarish uchun web tizim.",
+    "detail": "Restoran buyurtmalarini boshqarish uchun web tizim.",
     "tags": [
-      "Cafe",
-      "Management",
-      "Cloudflare"
+      "Restaurant",
+      "Ordering",
+      "Cloudflare Pages"
     ],
-    "href": "https://fsd-cafeflow.pages.dev/",
+    "href": "https://restaurant-ordering-system-dmj.pages.dev/",
     "tone": "cyan"
   },
   {
-    "number": "10",
-    "name": "Restaurant Ordering SaaS",
-    "type": "Restaurant SaaS · Pages",
-    "description": "Restoran buyurtmalari uchun SaaS yo‘nalishidagi web loyiha.",
-    "detail": "Restoran buyurtmalari uchun SaaS yo‘nalishidagi web loyiha.",
+    "number": "03",
+    "name": "McDonald’s Website",
+    "type": "Restaurant website · Worker",
+    "description": "Restoran uchun zamonaviy web-sayt konsepti.",
+    "detail": "Restoran uchun zamonaviy web-sayt konsepti.",
     "tags": [
-      "SaaS",
-      "Restaurant",
-      "Cloudflare"
+      "React",
+      "Vite",
+      "Cloudflare Workers"
     ],
-    "href": "https://restaurant-ordering-saas.pages.dev/",
+    "href": "https://my-mcdonalds-website.bekruz219.workers.dev/",
     "tone": "blue"
   },
   {
-    "number": "11",
-    "name": "QuickBite Eats · Pages",
-    "type": "Food ordering · Pages",
-    "description": "QuickBite Eats loyihasining Cloudflare Pages manzili.",
-    "detail": "QuickBite Eats loyihasining Cloudflare Pages manzili.",
+    "number": "04",
+    "name": "7-MAKTAB",
+    "type": "Education platform · Worker",
+    "description": "Maktab yangiliklari va boshqaruviga mo‘ljallangan raqamli platforma.",
+    "detail": "Maktab yangiliklari va boshqaruviga mo‘ljallangan raqamli platforma.",
     "tags": [
-      "Restaurant",
-      "Ordering",
-      "Pages"
+      "React",
+      "Supabase",
+      "Cloudflare Workers"
     ],
-    "href": "https://quickbite-eats.pages.dev/",
+    "href": "https://maktab-tizim.bekruz219.workers.dev/",
     "tone": "violet"
   },
   {
-    "number": "12",
-    "name": "Restaurant Ordering System",
-    "type": "Restaurant ordering · Pages",
-    "description": "Restoran buyurtma jarayonlari uchun web tizim.",
-    "detail": "Restoran buyurtma jarayonlari uchun web tizim.",
+    "number": "05",
+    "name": "OVOZ",
+    "type": "Technology project · Worker",
+    "description": "O‘zbek tiliga ustuvorlik beradigan texnologik loyiha.",
+    "detail": "O‘zbek tiliga ustuvorlik beradigan texnologik loyiha.",
     "tags": [
-      "Restaurant",
-      "Ordering",
-      "Cloudflare"
+      "Uzbek-first",
+      "AI",
+      "Cloudflare Workers"
     ],
-    "href": "https://restaurant-ordering-system-dmj.pages.dev/",
+    "href": "https://ovoz.bekruz219.workers.dev/",
     "tone": "cyan"
   }
 ];
