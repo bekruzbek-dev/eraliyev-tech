@@ -56,12 +56,20 @@ function App() {
   const [stats, setStats] = useState<{ repos: number; followers: number; stars: number; forks: number } | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [cursor, setCursor] = useState({ x: -100, y: -100 });\n  const [selectedSkill, setSelectedSkill] = useState("React");\n  const [projectFilter, setProjectFilter] = useState("All");\n  const [projectSearch, setProjectSearch] = useState("");\n  const [assistantOpen, setAssistantOpen] = useState(false);\n  const [assistantQuestion, setAssistantQuestion] = useState("");\n  const [assistantReply, setAssistantReply] = useState("Salom! Men ERALIYEV TECH yordamchisiman. Loyihalar, texnologiyalar yoki bog‘lanish haqida so‘rashingiz mumkin.");
+  const [cursor, setCursor] = useState({ x: -100, y: -100 });
+  const [selectedSkill, setSelectedSkill] = useState("React");
+  const [projectFilter, setProjectFilter] = useState("All");
+  const [projectSearch, setProjectSearch] = useState("");
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [assistantQuestion, setAssistantQuestion] = useState("");
+  const [assistantReply, setAssistantReply] = useState("Salom! Men ERALIYEV TECH yordamchisiman. Loyihalar, texnologiyalar yoki bog‘lanish haqida so‘rashingiz mumkin.");
   const visualRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const t = copy[lang];
   const closeMenu = () => setMenuOpen(false);
-  const categories = ["All", ...Array.from(new Set(projects.flatMap(project => project.tags)))];\n  const visibleProjects = projects.filter(project => (projectFilter === "All" || project.tags.includes(projectFilter)) && (project.name + " " + project.description + " " + project.tags.join(" ")).toLowerCase().includes(projectSearch.toLowerCase()));\n  const askAssistant = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const q = assistantQuestion.toLowerCase(); const answer = q.includes("project") || q.includes("loyiha") ? "Portfolio loyihalari: 7-MAKTAB, ITEX EDU va OVOZ. Case Study tugmasini oching." : q.includes("skill") || q.includes("texnolog") ? "Asosiy texnologiyalar: React, TypeScript, JavaScript, Tailwind CSS, Supabase va Cloudflare." : q.includes("contact") || q.includes("aloqa") ? "Bog‘lanish bo‘limidagi formadan yoki github.com/bekruzbek-dev orqali yozing." : "Men portfolio, loyihalar, texnologiyalar va bog‘lanish haqida ma’lumot bera olaman."; setAssistantReply(answer); setAssistantQuestion(""); };
+  const categories = ["All", ...Array.from(new Set(projects.flatMap(project => project.tags)))];
+  const visibleProjects = projects.filter(project => (projectFilter === "All" || project.tags.includes(projectFilter)) && (project.name + " " + project.description + " " + project.tags.join(" ")).toLowerCase().includes(projectSearch.toLowerCase()));
+  const askAssistant = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const q = assistantQuestion.toLowerCase(); const answer = q.includes("project") || q.includes("loyiha") ? "Portfolio loyihalari: 7-MAKTAB, ITEX EDU va OVOZ. Case Study tugmasini oching." : q.includes("skill") || q.includes("texnolog") ? "Asosiy texnologiyalar: React, TypeScript, JavaScript, Tailwind CSS, Supabase va Cloudflare." : q.includes("contact") || q.includes("aloqa") ? "Bog‘lanish bo‘limidagi formadan yoki github.com/bekruzbek-dev orqali yozing." : "Men portfolio, loyihalar, texnologiyalar va bog‘lanish haqida ma’lumot bera olaman."; setAssistantReply(answer); setAssistantQuestion(""); };
 
   useEffect(() => {
     const controller = new AbortController();
