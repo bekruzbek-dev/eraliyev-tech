@@ -304,3 +304,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #83b2ff;outline-offset:4p
 /* Per-service order links */
 .service-order{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:17px;padding:10px 13px;border:1px solid #405b89;border-radius:6px;background:rgba(77,111,174,.13);color:#c7d8ff;font-size:11px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
 .service-order:hover{background:rgba(77,111,174,.28);border-color:#7c9edc;transform:translateY(-1px)}
+
+
+/* Direct phone and Telegram contact links */
+.direct-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.direct-contact a{display:inline-flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid #344b70;border-radius:7px;background:linear-gradient(135deg,rgba(25,45,75,.82),rgba(16,27,47,.82));color:#dce8ff;font-size:12px;font-weight:650;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.direct-contact a svg{color:#73e5d5;flex:none}
+.direct-contact a:hover{transform:translateY(-2px);border-color:#72b9c2;background:#183044}
+.theme-light .direct-contact a{background:#fff;border-color:#d2dced;color:#263754}
+.theme-light .direct-contact a:hover{border-color:#68b9b0;background:#effaf8}
+@media(max-width:600px){.direct-contact{flex-direction:column;align-items:stretch}.direct-contact a{justify-content:center}}
