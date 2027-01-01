@@ -1,83 +1,60 @@
-import { motion } from "framer-motion";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Code2,
-  Github,
-  Globe2,
-  Layers3,
-  Mail,
-  Menu,
-  Sparkles,
-  X,
-} from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, Minus, Plus, ShoppingBag, X } from "lucide-react";
 
-const projects = [
-  { number: "01", name: "7-MAKTAB", type: "School platform · LMS / CRM", description: "Ta’lim muassasasi uchun zamonaviy veb-platforma va boshqaruv tizimi.", tags: ["React", "Supabase", "Cloudflare"] },
-  { number: "02", name: "ITEX EDU", type: "Education technology", description: "Raqamli ta’lim va o‘quv jarayonlarini rivojlantirishga qaratilgan loyiha.", tags: ["Web", "Education", "Supabase"] },
-  { number: "03", name: "OVOZ", type: "Uzbek-first technology", description: "O‘zbek tiliga yo‘naltirilgan texnologik mahsulot konsepsiyasi.", tags: ["AI", "Product", "Uzbek"] },
+const products = [
+  { id: 1, name: "Forest Club Hoodie", category: "Hoodies", price: 389000, oldPrice: 449000, label: "Bestseller", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
+  { id: 2, name: "Essential Oversized Tee", category: "T-shirts", price: 189000, oldPrice: null, label: "New", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
+  { id: 3, name: "Street Runner Sneakers", category: "Poyabzal", price: 629000, oldPrice: null, label: "Limited", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" },
+  { id: 4, name: "Everyday Utility Jacket", category: "Ustki kiyim", price: 549000, oldPrice: null, label: "", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" },
+  { id: 5, name: "Minimal Court Sneakers", category: "Poyabzal", price: 579000, oldPrice: null, label: "Popular", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85" },
+  { id: 6, name: "Heavyweight Core Tee", category: "T-shirts", price: 209000, oldPrice: null, label: "", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85" },
 ];
-
-const services = [
-  { icon: Globe2, title: "Web development", text: "Biznes va shaxsiy brendlar uchun tezkor, moslashuvchan veb-saytlar." },
-  { icon: Layers3, title: "Web applications", text: "Dashboard, CRM va maxsus boshqaruv tizimlari." },
-  { icon: Code2, title: "Technical consulting", text: "Loyiha arxitekturasi, texnologiya tanlash va optimallashtirish." },
-];
+const categories = ["Barchasi", "Hoodies", "T-shirts", "Ustki kiyim", "Poyabzal"];
+const money = (n: number) => new Intl.NumberFormat("uz-UZ").format(n) + " so'm";
 
 function App() {
+  const [category, setCategory] = useState("Barchasi");
+  const [cart, setCart] = useState<number[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav = [["Loyihalar", "#projects"], ["Xizmatlar", "#services"], ["Men haqimda", "#about"], ["Aloqa", "#contact"]];
+  const visible = useMemo(() => category === "Barchasi" ? products : products.filter(p => p.category === category), [category]);
+  const cartProducts = products.filter(p => cart.includes(p.id));
+  const total = cartProducts.reduce((sum, p) => sum + p.price, 0);
+  const add = (id: number) => setCart(current => current.includes(id) ? current : [...current, id]);
+  const remove = (id: number) => setCart(current => current.filter(x => x !== id));
 
-  return (
-    <main>
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <header className="topbar">
-        <a className="brand" href="#home"><span className="brand-mark">E.</span><span>ERALIYEV<span className="brand-muted"> TECH</span></span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-        </nav>
-        <a className="header-cta" href="#contact">Loyiha boshlash <ArrowUpRight size={16} /></a>
-        <button className="menu-toggle" aria-label="Menyuni ochish" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      </header>
+  return <main>
+    <div className="announcement">YANGI MAVSUM · STREETWEAR ESSENTIALS <span>—</span> O‘ZBEKISTON BO‘YLAB YETKAZIB BERISH</div>
+    <header className="header shell">
+      <a className="logo" href="#home"><span className="logo-symbol">TZ</span><span>TUNGI <b>ZUMRAD</b><small>STREETWEAR & FOOTWEAR</small></span></a>
+      <nav className={menuOpen ? "nav nav-open" : "nav"}>
+        <a href="#shop" onClick={() => setMenuOpen(false)}>Katalog</a><a href="#story" onClick={() => setMenuOpen(false)}>Brend haqida</a><a href="#footer" onClick={() => setMenuOpen(false)}>Aloqa</a>
+      </nav>
+      <div className="header-actions"><button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingBag size={17}/><span>Savat</span><b>{cart.length}</b></button><button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Menyu">{menuOpen ? <X/> : <Menu/>}</button></div>
+    </header>
 
-      <section className="hero section-wrap" id="home">
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <div className="eyebrow"><span className="status-dot" /> DIGITAL CREATIVE DEVELOPER</div>
-          <h1>G‘oyalarni<br /><span className="gradient-text">raqamli tajribaga</span><br />aylantiraman.</h1>
-          <p className="hero-description">Men Behruzbek Eraliyevman. Zamonaviy veb-saytlar, ilovalar va raqamli mahsulotlar yarataman.</p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#projects">Loyihalarni ko‘rish <ArrowUpRight size={17} /></a>
-            <a className="button-ghost" href="#contact">Bog‘lanish <ArrowDown size={16} /></a>
-          </div>
-          <div className="hero-footnote"><span>UZ</span><span className="footnote-line" /> BUILDING WHAT’S NEXT</div>
-        </motion.div>
-        <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
-          <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
-          <div className="visual-core"><div className="core-symbol">E<span>.</span></div><div className="core-caption">DIGITAL<br />CRAFT</div></div>
-          <div className="float-card float-top"><Sparkles size={15} /><span>Ideas into reality</span></div>
-          <div className="float-card float-bottom"><span className="mini-bars">▂ ▅ ▇</span><span>Creative technology</span></div>
-          <div className="visual-index">EST. 2026 <span>—</span> PORTFOLIO</div>
-        </motion.div>
-      </section>
+    <section className="hero shell" id="home">
+      <div className="hero-copy"><span className="eyebrow"><i/> NEW DROP / 2027</span><h1>O‘zingga xos<br/>uslub. <em>O‘z</em><br/><em>qoidalaring.</em></h1><p>Ko‘cha madaniyatidan ilhomlangan kiyimlar va kundalik harakat uchun yaratilgan poyabzallar.</p><a className="orange-button" href="#shop">KOLLEKSIYANI KO‘RISH <ArrowUpRight size={17}/></a><div className="hero-note">TUNGI ZUMRAD <span>·</span> MADE FOR EVERYDAY MOVEMENT</div></div>
+      <div className="hero-image"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=90" alt="Streetwear kiyim kolleksiyasi"/><div className="image-caption"><span>01 / THE NEW UNIFORM</span><b>OWN YOUR<br/>EVERYDAY.</b></div><div className="vertical-label">TUNGI ZUMRAD — 2027 COLLECTION</div></div>
+      <div className="hero-bottom"><span>01 — 03</span><span className="hero-line"/><span>SCROLL TO DISCOVER</span></div>
+    </section>
 
-      <section className="ticker" aria-label="Texnologiyalar"><div>DESIGN <b>✳</b> DEVELOPMENT <b>✳</b> INNOVATION <b>✳</b> DIGITAL PRODUCTS <b>✳</b> DESIGN <b>✳</b> DEVELOPMENT <b>✳</b> INNOVATION <b>✳</b></div></section>
+    <section className="ticker"><div>STREET CULTURE ✳ EVERYDAY COMFORT ✳ OWN YOUR STYLE ✳ STREET CULTURE ✳ EVERYDAY COMFORT ✳ OWN YOUR STYLE ✳</div></section>
 
-      <section className="content-section section-wrap" id="projects">
-        <div className="section-heading"><div><span className="eyebrow">SELECTED WORK / 01</span><h2>Tanlangan <span className="gradient-text">loyihalar.</span></h2></div><p>G‘oyadan ishga tushirilgan mahsulotgacha — har bir loyiha yangi tajriba.</p></div>
-        <div className="project-list">{projects.map((project) => <article className="project-card" key={project.number}><span className="project-number">{project.number}</span><div className="project-info"><span className="project-type">{project.type}</span><h3>{project.name}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><a className="round-link" href="#contact" aria-label={project.name + " haqida so‘rash"}><ArrowUpRight /></a></article>)}</div>
-      </section>
+    <section className="shop shell" id="shop">
+      <div className="section-heading"><div><span className="eyebrow dark">THE COLLECTION / 01</span><h2>Yangi <em>kolleksiya.</em></h2></div><p>Tanlangan fasonlar. Kundalik qulaylik. O‘ziga xos xarakter.</p></div>
+      <div className="filters">{categories.map(c => <button key={c} className={category === c ? "filter active" : "filter"} onClick={() => setCategory(c)}>{c}</button>)}<span className="product-count">{visible.length} TA MAHSULOT</span></div>
+      <div className="product-grid">{visible.map(p => <article className="product" key={p.id}><div className="product-photo"><img src={p.image} alt={p.name}/>{p.label && <span className="product-label">{p.label}</span>}<button className="quick-add" onClick={() => add(p.id)}>{cart.includes(p.id) ? <><Check size={15}/> Savatda</> : <><Plus size={15}/> Savatga</>}</button></div><div className="product-meta"><div><h3>{p.name}</h3><span>{p.category}</span></div><div className="price">{money(p.price)}{p.oldPrice && <del>{money(p.oldPrice)}</del>}</div></div></article>)}</div>
+      <div className="shop-bottom"><span>YANGI DROP · CHEKLANGAN MIQDOR</span><a href="#footer">Barcha savollar uchun <ArrowRight size={15}/></a></div>
+    </section>
 
-      <section className="content-section services-section" id="services"><div className="section-wrap"><div className="section-heading"><div><span className="eyebrow">WHAT I DO / 02</span><h2>Raqamli <span className="gradient-text">xizmatlar.</span></h2></div><p>Muammoni tushunish, to‘g‘ri yechim va puxta ishlab chiqish.</p></div><div className="service-grid">{services.map(({ icon: Icon, title, text }, index) => <article className="service-card" key={title}><div className="service-top"><Icon size={22} /><span>0{index + 1}</span></div><h3>{title}</h3><p>{text}</p><a href="#contact">Batafsil <ArrowUpRight size={15} /></a></article>)}</div></div></section>
+    <section className="story" id="story"><div className="story-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Street fashion editorial"/></div><div className="story-copy"><span className="eyebrow">02 / OUR POINT OF VIEW</span><h2>Uslub — bu<br/><em>o‘zing bo‘lish.</em></h2><p>TUNGI ZUMRAD — shahar ritmi, erkin harakat va shaxsiy ifodadan ilhomlangan streetwear brendi. Bizning yondashuvimiz sodda: kiyim qulay bo‘lsin, dizayn xarakterga ega bo‘lsin.</p><div className="story-points"><span><b>01</b> O‘ylangan dizayn</span><span><b>02</b> Kundalik qulaylik</span><span><b>03</b> O‘ziga xos uslub</span></div><a className="story-link" href="#shop">KOLLEKSIYANI KASHF ETISH <ArrowUpRight size={16}/></a></div></section>
 
-      <section className="about-section section-wrap" id="about"><div className="about-label"><span className="eyebrow">A LITTLE ABOUT ME / 03</span><div className="about-monogram">E<span>.</span></div></div><div className="about-copy"><h2>Texnologiya —<br />imkoniyatlar <span className="gradient-text">tili.</span></h2><p>Men raqamli mahsulotlar yaratish, muammolarni texnologiya orqali hal qilish va doimiy o‘rganishga qiziqaman. Maqsadim — foydali, qulay va sifatli mahsulotlar ishlab chiqish.</p><div className="stack-line"><span>CORE STACK</span><b>React</b><b>TypeScript</b><b>Supabase</b><b>Tailwind CSS</b></div></div></section>
+    <section className="service-strip"><div><span>01</span><b>Oson tanlov</b><small>Sevimli uslubingni top</small></div><div><span>02</span><b>Qulay buyurtma</b><small>Savatga qo‘sh va so‘rov yubor</small></div><div><span>03</span><b>Yordam xizmati</b><small>Savollaringizga javob beramiz</small></div></section>
 
-      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><span className="eyebrow">HAVE A PROJECT IN MIND? / 04</span><h2>Keling, biror<br /><span className="gradient-text">ajoyib narsa</span> yaratamiz.</h2><a className="button-primary" href="mailto:hello@eraliyev.dev">Bog‘lanish <ArrowUpRight size={17} /></a><p className="contact-note">Yangi g‘oyalar va hamkorlik takliflari uchun.</p></div></section>
+    <footer className="footer" id="footer"><div className="footer-main shell"><div><a className="logo footer-logo" href="#home"><span className="logo-symbol">TZ</span><span>TUNGI <b>ZUMRAD</b><small>STREETWEAR & FOOTWEAR</small></span></a><p>Shahar ritmiga mos uslub.</p></div><div className="footer-links"><span>BO‘LIMLAR</span><a href="#shop">Katalog</a><a href="#story">Brend haqida</a><a href="#home">Yuqoriga</a></div><div className="footer-contact"><span>ALOQA</span><p>Buyurtma va hamkorlik bo‘yicha</p><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom shell"><span>© 2027 TUNGI ZUMRAD</span><span>MADE FOR YOUR EVERYDAY.</span><span>UZBEKISTAN</span></div></footer>
 
-      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">E.</span><span>ERALIYEV<span className="brand-muted"> TECH</span></span></a><span>© 2027 ERALIYEV TECH. Barcha huquqlar himoyalangan.</span><div className="footer-links"><a href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a><a href="mailto:hello@eraliyev.dev" aria-label="Email"><Mail size={18} /></a></div></footer>
-    </main>
-  );
+    {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={e => e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow dark">YOUR SELECTION</span><h2>Savat <em>({cart.length})</em></h2></div><button onClick={() => setCartOpen(false)} aria-label="Yopish"><X/></button></div>{cartProducts.length ? <><div className="cart-items">{cartProducts.map(p => <div className="cart-item" key={p.id}><img src={p.image} alt={p.name}/><div><b>{p.name}</b><span>{money(p.price)}</span><button onClick={() => remove(p.id)}>O‘chirish</button></div><button className="remove" onClick={() => remove(p.id)} aria-label="O‘chirish"><Minus size={15}/></button></div>)}</div><div className="cart-total"><span>Jami</span><b>{money(total)}</b></div><a className="orange-button checkout" href="https://instagram.com/" target="_blank" rel="noreferrer">BUYURTMA BERISH <ArrowUpRight size={16}/></a><p className="drawer-hint">Buyurtma tafsilotlarini Instagram orqali kelishib olishingiz mumkin.</p></> : <div className="empty-cart"><ShoppingBag size={32}/><b>Savatingiz hozircha bo‘sh</b><span>Kolleksiyadan mahsulot tanlang.</span><button onClick={() => setCartOpen(false)}>Katalogga qaytish <ArrowRight size={15}/></button></div>}</aside></div>}
+  </main>;
 }
-
 export default App;
