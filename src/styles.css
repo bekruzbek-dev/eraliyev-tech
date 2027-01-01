@@ -39,3 +39,36 @@ a:focus-visible,button:focus-visible{outline:2px solid #83b2ff;outline-offset:4p
 .theme-light .footer .brand{color:#17223a}
 @media(max-width:640px){.theme-toggle{justify-content:center}.nav{z-index:10}.nav .theme-toggle{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ERALIYEV TECH — Aurora color palette */
+:root{color-scheme:dark}
+.site-shell{background:radial-gradient(ellipse at 78% 8%,rgba(104,75,255,.22),transparent 34%),radial-gradient(ellipse at 8% 48%,rgba(0,205,190,.10),transparent 30%),#080b18}
+.ambient-one{background:#6757ff;opacity:.24}
+.ambient-two{background:#00c9b7;opacity:.16}
+.brand-mark span,.period{color:#61e6d0}
+.gradient-text{background:linear-gradient(105deg,#62e6d0 0%,#7c9cff 48%,#c28bff 78%,#ff91c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.button-primary{background:linear-gradient(110deg,#0dbda9,#536df4 58%,#8b5cf6);box-shadow:0 10px 32px rgba(64,111,238,.28)}
+.button-primary:hover{box-shadow:0 13px 38px rgba(91,112,255,.4)}
+.nav-contact,.theme-toggle{border-color:rgba(112,151,220,.3)}
+.status-dot{background:#61e6d0;box-shadow:0 0 14px #61e6d0}
+.hero-visual:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#16d8c0,#735cff 55%,#ed7ac6);filter:blur(75px);opacity:.18}
+.code-window{border-color:rgba(112,151,220,.38);background:linear-gradient(145deg,rgba(22,31,59,.97),rgba(12,16,35,.98));box-shadow:0 25px 90px #0009,0 0 65px rgba(100,105,255,.2)}
+.code-purple{color:#d2a5ff}.code-blue{color:#7bd9f2}.code-green{color:#76e7c4}
+.floating-chip{border-color:rgba(112,151,220,.38);background:linear-gradient(135deg,#172744,#211b42)}
+.floating-chip svg{color:#6ee5d1}
+.skill-card{background:linear-gradient(135deg,rgba(20,34,58,.86),rgba(24,22,52,.72));border-color:rgba(112,151,220,.2)}
+.skill-card:hover{background:linear-gradient(135deg,rgba(21,58,70,.9),rgba(42,31,82,.88));border-color:#6c9be8;box-shadow:0 12px 30px rgba(44,105,190,.12)}
+.project-card{background:linear-gradient(155deg,#151e36,#101326);border-color:rgba(112,151,220,.22)}
+.project-card:hover{border-color:rgba(113,151,255,.7);box-shadow:0 18px 48px rgba(25,50,110,.2)}
+.project-art{background:radial-gradient(circle at 50% 50%,#176d78,#172b50 52%,#11172b 78%)}
+.project-art.violet{background:radial-gradient(circle at 50% 50%,#7046a6,#30265c 54%,#17152e 78%)}
+.project-art.cyan{background:radial-gradient(circle at 50% 50%,#137b83,#17415a 54%,#101e30 78%)}
+.art-symbol{background:linear-gradient(135deg,rgba(104,238,213,.18),rgba(171,132,255,.2));border-color:rgba(180,210,255,.5)}
+.contact-section{background:radial-gradient(ellipse at 78% 48%,rgba(112,78,232,.22),transparent 40%),radial-gradient(ellipse at 15% 100%,rgba(0,190,174,.12),transparent 35%),#0b1020}
+.contact-button{background:linear-gradient(110deg,rgba(17,91,104,.48),rgba(55,44,111,.58));border-color:rgba(112,151,220,.42)}
+.theme-light .site-shell{background:#f4f6fc}
+.theme-light .gradient-text{background:linear-gradient(105deg,#078f82,#4e65d9 55%,#9650c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.theme-light .skill-card{background:linear-gradient(135deg,#fff,#f1f3ff)}
+.theme-light .project-card{background:linear-gradient(155deg,#fff,#f0f3fa)}
+@media(prefers-reduced-motion:reduce){.project-card:hover .project-art{transform:none}}
