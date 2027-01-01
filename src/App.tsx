@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Mail, Menu, Sparkles, Terminal, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X } from "lucide-react";
 import { useState } from "react";
 
 const projects = [
@@ -11,18 +11,18 @@ const projects = [
 const skills = ["React", "TypeScript", "JavaScript", "HTML & CSS", "Tailwind CSS", "Supabase", "Git & GitHub", "Cloudflare"];
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const [lightMode, setLightMode] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="site-shell">
+    <div className={lightMode ? "site-shell theme-light" : "site-shell"}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">E<span>.</span></span><span>ERALIYEV <b>TECH</b></span></a>
-        <button className="menu-toggle" aria-label="Menyuni ochish" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Menyuni yopish" : "Menyuni ochish"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <a href="#about" onClick={closeMenu}>Men haqimda</a><a href="#stack" onClick={closeMenu}>Texnologiyalar</a><a href="#projects" onClick={closeMenu}>Loyihalar</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Bog‘lanish <ArrowUpRight size={15} /></a>
+          <button className="theme-toggle" type="button" aria-label={lightMode ? "Qorong‘i rejimga o‘tish" : "Yorug‘ rejimga o‘tish"} onClick={() => setLightMode(!lightMode)}>{lightMode ? <Moon size={16} /> : <Sun size={16} />}<span>{lightMode ? "Dark" : "Light"}</span></button><a className="nav-contact" href="#contact" onClick={closeMenu}>Bog‘lanish <ArrowUpRight size={15} /></a>
         </nav>
       </header>
 
