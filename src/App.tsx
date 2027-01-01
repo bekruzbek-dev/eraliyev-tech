@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import PortfolioFeaturePack from "./PortfolioFeaturePack";
 import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X, ExternalLink, GitFork, Star, Mail, Send, ChevronRight, Search, Download, Bot, Award, Monitor, Cpu, HardDrive, Laptop, Keyboard, MousePointer2 } from "lucide-react";
 
 type Lang = "uz" | "en";
@@ -229,6 +230,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <PortfolioFeaturePack />
 
         <section className="projects section-wrap reveal-section" id="projects"><div className="section-kicker">{t.workK}</div><div className="projects-heading"><h2>{t.workH}</h2><span className="project-count">{visibleProjects.length} — PROJECTS</span></div><div className="project-dashboard"><label className="project-search"><Search size={15}/><input value={projectSearch} onChange={event=>setProjectSearch(event.target.value)} placeholder="Search projects..." aria-label="Search projects"/></label><div className="project-filters">{categories.map(category=><button type="button" key={category} className={projectFilter===category?"filter-active":""} onClick={()=>setProjectFilter(category)}>{category}</button>)}</div></div><div className="project-list">{visibleProjects.map((project, i) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className={"project-art " + project.tone}><div className="art-orb" /><div className="art-symbol">{i === 0 ? <Layers3 /> : i === 1 ? <Globe2 /> : <Sparkles />}</div><span className="art-number">{project.number}</span></div><div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="project-link" onClick={() => setActiveProject(project)}>{t.details} <ChevronRight size={16} /></button></div></motion.article>)}</div></section>
 
