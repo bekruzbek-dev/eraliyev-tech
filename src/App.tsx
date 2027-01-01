@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X, ExternalLink, GitFork, Star, Mail, Send, ChevronRight } from "lucide-react";
 
@@ -104,7 +104,7 @@ function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [activeProject]);
 
-  const handleHeroMove = (event: React.MouseEvent<HTMLDivElement>) => {
+  const handleHeroMove = (event: ReactMouseEvent<HTMLDivElement>) => {
     if (reducedMotion || window.matchMedia("(max-width: 760px)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
