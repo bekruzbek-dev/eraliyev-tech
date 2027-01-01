@@ -1,61 +1,207 @@
-import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Code2, Github, Globe2, Layers3, Menu, Moon, Sparkles, Sun, Terminal, X, ExternalLink, GitFork, Star, Mail, Send, ChevronRight } from "lucide-react";
 
-const projects = [
-  { number: "01", name: "7-MAKTAB", type: "Education platform", description: "Maktab uchun zamonaviy raqamli platforma: yangiliklar, boshqaruv va maktab hayotini yagona joyda jamlash.", tags: ["React", "Supabase", "Cloudflare"], href: "https://maktab-tizim.bekruz219.workers.dev/", tone: "blue" },
-  { number: "02", name: "ITEX EDU", type: "Learning ecosystem", description: "Ta’lim jarayonlarini raqamlashtirishga yo‘naltirilgan web loyiha.", tags: ["React", "Web", "Education"], href: "https://itex-edu.uz/", tone: "violet" },
-  { number: "03", name: "OVOZ", type: "Technology concept", description: "O‘zbek tiliga ustuvorlik beradigan, mahalliy foydalanuvchilar uchun yaratilayotgan texnologik loyiha.", tags: ["Product", "Uzbek-first", "AI"], href: "https://github.com/bekruzbek-dev/OVOZ", tone: "cyan" },
+type Lang = "uz" | "en";
+type Project = { number: string; name: string; type: string; description: string; detail: string; tags: string[]; href: string; tone: string };
+
+const projects: Project[] = [
+  { number: "01", name: "7-MAKTAB", type: "Education platform", description: "Maktab uchun zamonaviy raqamli platforma: yangiliklar, boshqaruv va maktab hayotini yagona joyda jamlash.", detail: "Maktab yangiliklari, tadbirlar va boshqaruv jarayonlarini bitta raqamli makonda birlashtirishga qaratilgan loyiha. Interfeys foydalanuvchiga qulay navigatsiya va moslashuvchan sahifalarga urg‘u beradi.", tags: ["React", "Supabase", "Cloudflare"], href: "https://maktab-tizim.bekruz219.workers.dev/", tone: "blue" },
+  { number: "02", name: "ITEX EDU", type: "Learning ecosystem", description: "Ta’lim jarayonlarini raqamlashtirishga yo‘naltirilgan web loyiha.", detail: "Ta’lim muhitini zamonaviy web tajriba orqali taqdim etishga qaratilgan loyiha. Asosiy e’tibor sodda foydalanish, tezkor sahifalar va aniq kontent tuzilmasiga qaratilgan.", tags: ["React", "Web", "Education"], href: "https://itex-edu.uz/", tone: "violet" },
+  { number: "03", name: "OVOZ", type: "Technology concept", description: "O‘zbek tiliga ustuvorlik beradigan, mahalliy foydalanuvchilar uchun yaratilayotgan texnologik loyiha.", detail: "O‘zbek tilidagi raqamli tajribani yaxshilash g‘oyasiga asoslangan texnologik konsepsiya. Mahalliy foydalanuvchilar ehtiyojini markazga qo‘yadi.", tags: ["Product", "Uzbek-first", "AI"], href: "https://github.com/bekruzbek-dev/OVOZ", tone: "cyan" },
 ];
 
 const skills = ["React", "TypeScript", "JavaScript", "HTML & CSS", "Tailwind CSS", "Supabase", "Git & GitHub", "Cloudflare"];
+const copy = {
+  uz: {
+    nav: ["Men haqimda", "Texnologiyalar", "Loyihalar"], contact: "Bog‘lanish", eyebrow: "MUSTAQIL DASTURCHI · UZBEKISTAN",
+    h1a: "G‘oyalarni", h1b: "raqamli tajribaga", h1c: "aylantiraman", hero: "Men Behruzbek — zamonaviy va qulay web mahsulotlar yaratishga qiziqadigan Full-stack Developer.",
+    projects: "Loyihalarni ko‘rish", aboutK: "01 / MEN HAQIMDA", aboutH: "Texnologiya —", aboutMuted: "imkoniyatlar maydoni.",
+    aboutP1: "Har bir loyiha ortida muammoni tushunish, sodda yechim topish va foydalanuvchiga yoqimli tajriba yaratish turadi. Men aynan shu jarayonni yaxshi ko‘raman.",
+    aboutP2: "Frontend va backend texnologiyalarini birlashtirib, g‘oyadan ishlaydigan mahsulotgacha bo‘lgan yo‘lni bosib o‘taman.",
+    stackK: "02 / TEXNOLOGIYALAR", stackH: "Asboblarim.", stackP: "G‘oyalarni real mahsulotga aylantirishda foydalanadigan texnologiyalar.",
+    workK: "03 / TANLANGAN ISHLAR", workH: "Amaliy loyihalar.", view: "Loyihani ko‘rish", details: "Batafsil", close: "Yopish",
+    githubK: "GITHUB / OCHIQ MA’LUMOTLAR", githubH: "Kodlarim faoliyati.", repos: "Ochiq repository", followers: "Obunachilar", stars: "Yulduzlar", forks: "Forklar", loading: "GitHub ma’lumotlari yuklanmoqda…", unavailable: "GitHub statistikasi hozircha yuklanmadi.",
+    terminalK: "INTERACTIVE TERMINAL", terminalH: "Terminal bilan tanishing.", terminalHint: "Buyruq kiriting: help, about, projects, skills, contact, clear", terminalPlaceholder: "buyruq yozing…", run: "Yuborish",
+    contactK: "04 / ALOQA", contactH: "Birgalikda nimadir", contactGradient: "ajoyib yaratamiz.", contactP: "Yangi g‘oya yoki loyiha bormi? Men bilan bog‘laning.",
+    name: "Ismingiz", email: "Email manzilingiz", message: "Xabaringiz", send: "Email orqali yuborish", formNote: "Yuborish tugmasi email dasturingizda tayyor xabarni ochadi.",
+    journey: "Doimiy o‘rganish va amaliy loyihalar orqali rivojlanaman.", footer: "Barcha huquqlar himoyalangan.", back: "YUQORIGA", ready: "Ready to build"
+  },
+  en: {
+    nav: ["About", "Tech stack", "Projects"], contact: "Contact", eyebrow: "INDEPENDENT DEVELOPER · UZBEKISTAN",
+    h1a: "Turning ideas", h1b: "into digital", h1c: "experiences", hero: "I'm Behruzbek — a Full-stack Developer interested in building modern, useful web products.",
+    projects: "Explore projects", aboutK: "01 / ABOUT ME", aboutH: "Technology is", aboutMuted: "a field of possibilities.",
+    aboutP1: "Behind every project is the work of understanding a problem, finding a simple solution, and creating a pleasant user experience. That's the process I enjoy.",
+    aboutP2: "I combine frontend and backend technologies to take ideas toward working products.",
+    stackK: "02 / TECHNOLOGIES", stackH: "My toolkit.", stackP: "Technologies I use to turn ideas into real products.",
+    workK: "03 / SELECTED WORK", workH: "Featured projects.", view: "Visit project", details: "Case study", close: "Close",
+    githubK: "GITHUB / PUBLIC DATA", githubH: "My code activity.", repos: "Public repositories", followers: "Followers", stars: "Stars", forks: "Forks", loading: "Loading GitHub data…", unavailable: "GitHub statistics are temporarily unavailable.",
+    terminalK: "INTERACTIVE TERMINAL", terminalH: "Explore the terminal.", terminalHint: "Try: help, about, projects, skills, contact, clear", terminalPlaceholder: "type a command…", run: "Run",
+    contactK: "04 / CONTACT", contactH: "Let's build something", contactGradient: "great together.", contactP: "Have an idea or a project? Get in touch.",
+    name: "Your name", email: "Your email", message: "Your message", send: "Send via email", formNote: "The button opens a prepared message in your email app.",
+    journey: "Growing through continuous learning and practical projects.", footer: "All rights reserved.", back: "BACK TO TOP", ready: "Ready to build"
+  }
+};
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightMode, setLightMode] = useState(false);
+  const [lang, setLang] = useState<Lang>("uz");
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [terminalInput, setTerminalInput] = useState("");
+  const [terminalLines, setTerminalLines] = useState<string[]>(["ERALIYEV TECH terminal v1.0", "Type 'help' to see available commands."]);
+  const [stats, setStats] = useState<{ repos: number; followers: number; stars: number; forks: number } | null>(null);
+  const [statsLoading, setStatsLoading] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [cursor, setCursor] = useState({ x: -100, y: -100 });
+  const visualRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const t = copy[lang];
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadGithub() {
+      try {
+        const [profileRes, reposRes] = await Promise.all([
+          fetch("https://api.github.com/users/bekruzbek-dev", { signal: controller.signal }),
+          fetch("https://api.github.com/users/bekruzbek-dev/repos?per_page=100&type=owner", { signal: controller.signal })
+        ]);
+        if (!profileRes.ok || !reposRes.ok) throw new Error("GitHub API unavailable");
+        const profile = await profileRes.json() as { public_repos: number; followers: number };
+        const repos = await reposRes.json() as Array<{ stargazers_count: number; forks_count: number }>;
+        setStats({ repos: profile.public_repos, followers: profile.followers, stars: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0), forks: repos.reduce((sum, repo) => sum + repo.forks_count, 0) });
+      } catch {
+        if (!controller.signal.aborted) setStats(null);
+      } finally {
+        if (!controller.signal.aborted) setStatsLoading(false);
+      }
+    }
+    void loadGithub();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? window.scrollY / max * 100 : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    const move = (event: MouseEvent) => setCursor({ x: event.clientX, y: event.clientY });
+    window.addEventListener("mousemove", move, { passive: true });
+    return () => window.removeEventListener("mousemove", move);
+  }, []);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setActiveProject(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeProject]);
+
+  const handleHeroMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion || window.matchMedia("(max-width: 760px)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    event.currentTarget.style.setProperty("--tilt-x", String(-y * 9) + "deg");
+    event.currentTarget.style.setProperty("--tilt-y", String(x * 12) + "deg");
+    event.currentTarget.style.setProperty("--glow-x", String((x + .5) * 100) + "%");
+    event.currentTarget.style.setProperty("--glow-y", String((y + .5) * 100) + "%");
+  };
+  const resetHero = (event: React.MouseEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  };
+
+  const runCommand = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const command = terminalInput.trim().toLowerCase();
+    if (!command) return;
+    if (command === "clear") setTerminalLines([]);
+    else {
+      const responses: Record<string, string> = {
+        help: "Commands: help · about · projects · skills · contact · clear",
+        about: "Behruzbek Eraliyev — Full-stack Developer from Uzbekistan.",
+        projects: "Projects: 7-MAKTAB · ITEX EDU · OVOZ. Open the Projects section for details.",
+        skills: "React · TypeScript · JavaScript · Tailwind CSS · Supabase · Cloudflare",
+        contact: "Use the contact form below or visit github.com/bekruzbek-dev",
+      };
+      setTerminalLines(lines => [...lines, "> " + command, responses[command] ?? "Command not found. Type 'help' to see available commands."]);
+    }
+    setTerminalInput("");
+  };
+
+  const submitContact = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = encodeURIComponent("ERALIYEV TECH — Portfolio contact");
+    const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+    window.location.href = "mailto:hello@eraliyev.dev?subject=" + subject + "&body=" + body;
+  };
 
   return (
     <div className={lightMode ? "site-shell theme-light" : "site-shell"}>
+      <div className="scroll-progress" style={{ width: scrollProgress + "%" }} />
+      <div className="custom-cursor" style={{ left: cursor.x, top: cursor.y } as CSSProperties} />
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">E<span>.</span></span><span>ERALIYEV <b>TECH</b></span></a>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Menyuni yopish" : "Menyuni ochish"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <a href="#about" onClick={closeMenu}>Men haqimda</a><a href="#stack" onClick={closeMenu}>Texnologiyalar</a><a href="#projects" onClick={closeMenu}>Loyihalar</a>
-          <button className="theme-toggle" type="button" aria-label={lightMode ? "Qorong‘i rejimga o‘tish" : "Yorug‘ rejimga o‘tish"} onClick={() => setLightMode(!lightMode)}>{lightMode ? <Moon size={16} /> : <Sun size={16} />}<span>{lightMode ? "Dark" : "Light"}</span></button><a className="nav-contact" href="#contact" onClick={closeMenu}>Bog‘lanish <ArrowUpRight size={15} /></a>
+          <a href="#about" onClick={closeMenu}>{t.nav[0]}</a><a href="#stack" onClick={closeMenu}>{t.nav[1]}</a><a href="#projects" onClick={closeMenu}>{t.nav[2]}</a>
+          <button className="language-toggle" type="button" onClick={() => setLang(lang === "uz" ? "en" : "uz")} aria-label="Change language"><Globe2 size={15} /> {lang.toUpperCase()}</button>
+          <button className="theme-toggle" type="button" aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} onClick={() => setLightMode(!lightMode)}>{lightMode ? <Moon size={16} /> : <Sun size={16} />}<span>{lightMode ? "Dark" : "Light"}</span></button>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>{t.contact} <ArrowUpRight size={15} /></a>
         </nav>
       </header>
 
       <main id="home">
         <section className="hero section-wrap">
           <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-            <div className="eyebrow"><span className="status-dot" /> MUSTAQIL DASTURCHI · UZBEKISTAN</div>
-            <h1>G‘oyalarni<br /><span className="gradient-text">raqamli tajribaga</span><br />aylantiraman<span className="period">.</span></h1>
-            <p className="hero-description">Men Behruzbek — zamonaviy va qulay web mahsulotlar yaratishga qiziqadigan Full-stack Developer.</p>
-            <div className="hero-actions"><a className="button button-primary" href="#projects">Loyihalarni ko‘rish <ArrowUpRight size={17} /></a><a className="button button-ghost" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a></div>
-            <div className="hero-meta"><span><i /> React ekotizimi</span><span><i /> Full-stack yo‘nalishi</span><span><i /> Doimiy o‘rganish</span></div>
+            <div className="eyebrow"><span className="status-dot" /> {t.eyebrow}</div>
+            <h1>{t.h1a}<br /><span className="gradient-text">{t.h1b}</span><br />{t.h1c}<span className="period">.</span></h1>
+            <p className="hero-description">{t.hero}</p>
+            <div className="hero-actions"><a className="button button-primary" href="#projects">{t.projects} <ArrowUpRight size={17} /></a><a className="button button-ghost" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a></div>
+            <div className="hero-meta"><span><i /> React ecosystem</span><span><i /> Full-stack path</span><span><i /> Always learning</span></div>
           </motion.div>
-          <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
+          <motion.div ref={visualRef} className="hero-visual" onMouseMove={handleHeroMove} onMouseLeave={resetHero} initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
             <div className="visual-grid" /><div className="orbit orbit-a" /><div className="orbit orbit-b" />
+            <div className="hero-core"><div className="hero-core-ring ring-one" /><div className="hero-core-ring ring-two" /><div className="hero-core-center"><Code2 size={48} /><span>BUILD / CREATE</span></div></div>
             <div className="code-window"><div className="window-bar"><div className="window-dots"><i /><i /><i /></div><span>developer.tsx</span><Terminal size={14} /></div>
-              <div className="code-content"><div><span className="line-no">01</span><span className="code-purple">const</span> <span className="code-blue">developer</span> = {'{'}</div><div><span className="line-no">02</span> &nbsp; name: <span className="code-green">"Behruzbek"</span>,</div><div><span className="line-no">03</span> &nbsp; role: <span className="code-green">"Full-stack"</span>,</div><div><span className="line-no">04</span> &nbsp; focus: <span className="code-green">"Web products"</span>,</div><div><span className="line-no">05</span> &nbsp; passion: <span className="code-green">"Building"</span></div><div><span className="line-no">06</span>{'}'};</div><div className="code-cursor">▍</div></div>
-              <div className="window-footer"><span><span className="tiny-green" /> Ready to build</span><span>UTF-8 · TypeScript</span></div>
+              <div className="code-content"><div><span className="line-no">01</span><span className="code-purple">const</span> <span className="code-blue">developer</span> = {"{"}</div><div><span className="line-no">02</span> &nbsp; name: <span className="code-green">"Behruzbek"</span>,</div><div><span className="line-no">03</span> &nbsp; role: <span className="code-green">"Full-stack"</span>,</div><div><span className="line-no">04</span> &nbsp; focus: <span className="code-green">"Web products"</span>,</div><div><span className="line-no">05</span> &nbsp; passion: <span className="code-green">"Building"</span></div><div><span className="line-no">06</span>{"}"};</div><div className="code-cursor">▍</div></div>
+              <div className="window-footer"><span><span className="tiny-green" /> {t.ready}</span><span>UTF-8 · TypeScript</span></div>
             </div>
             <div className="floating-chip chip-top"><Code2 size={16} /> Clean code</div><div className="floating-chip chip-bottom"><Sparkles size={16} /> Creative ideas</div>
           </motion.div>
-          <a href="#about" className="scroll-cue"><span /> PASTGA O‘TISH <ArrowDownRight size={14} /></a>
+          <a href="#about" className="scroll-cue"><span /> SCROLL DOWN <ArrowDownRight size={14} /></a>
         </section>
 
-        <section className="intro section-wrap" id="about"><div className="section-kicker">01 / MEN HAQIMDA</div><div className="intro-layout"><h2>Texnologiya —<br />imkoniyatlar <span className="muted-text">maydoni.</span></h2><div className="intro-text"><p>Har bir loyiha ortida muammoni tushunish, sodda yechim topish va foydalanuvchiga yoqimli tajriba yaratish turadi. Men aynan shu jarayonni yaxshi ko‘raman.</p><p>Frontend va backend texnologiyalarini birlashtirib, g‘oyadan ishlaydigan mahsulotgacha bo‘lgan yo‘lni bosib o‘taman.</p><a className="text-link" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer">GitHub profilim <ArrowUpRight size={15} /></a></div></div></section>
+        <motion.section className="intro section-wrap reveal-section" id="about" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .6 }}>
+          <div className="section-kicker">{t.aboutK}</div><div className="intro-layout"><h2>{t.aboutH}<br /><span className="muted-text">{t.aboutMuted}</span></h2><div className="intro-text"><p>{t.aboutP1}</p><p>{t.aboutP2}</p><a className="text-link" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} /></a></div></div>
+        </motion.section>
 
-        <section className="stack-section" id="stack"><div className="section-wrap"><div className="section-kicker">02 / TEXNOLOGIYALAR</div><div className="stack-heading"><h2>Asboblarim<span className="period">.</span></h2><p>G‘oyalarni real mahsulotga aylantirishda foydalanadigan texnologiyalar.</p></div><div className="skill-grid">{skills.map((skill, i) => <motion.div className="skill-card" key={skill} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .045 }}><span className="skill-index">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={15} /></motion.div>)}</div></div></section>
+        <section className="stack-section reveal-section" id="stack"><div className="section-wrap"><div className="section-kicker">{t.stackK}</div><div className="stack-heading"><h2>{t.stackH}</h2><p>{t.stackP}</p></div><div className="skill-grid">{skills.map((skill, i) => <motion.div className="skill-card" key={skill} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .045 }}><span className="skill-index">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={15} /></motion.div>)}</div></div></section>
 
-        <section className="projects section-wrap" id="projects"><div className="section-kicker">03 / TANLANGAN ISHLAR</div><div className="projects-heading"><h2>Amaliy <span className="gradient-text">loyihalar.</span></h2><span className="project-count">03 — SELECTED PROJECTS</span></div><div className="project-list">{projects.map((project, i) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className={'project-art ' + project.tone}><div className="art-orb" /><div className="art-symbol">{i === 0 ? <Layers3 /> : i === 1 ? <Globe2 /> : <Sparkles />}</div><span className="art-number">{project.number}</span></div><div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href={project.href} target="_blank" rel="noreferrer" className="project-link">Loyihani ko‘rish <ArrowUpRight size={16} /></a></div></motion.article>)}</div></section>
+        <section className="projects section-wrap reveal-section" id="projects"><div className="section-kicker">{t.workK}</div><div className="projects-heading"><h2>{t.workH}</h2><span className="project-count">03 — SELECTED PROJECTS</span></div><div className="project-list">{projects.map((project, i) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className={"project-art " + project.tone}><div className="art-orb" /><div className="art-symbol">{i === 0 ? <Layers3 /> : i === 1 ? <Globe2 /> : <Sparkles />}</div><span className="art-number">{project.number}</span></div><div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="project-link" onClick={() => setActiveProject(project)}>{t.details} <ChevronRight size={16} /></button></div></motion.article>)}</div></section>
 
-        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div className="section-kicker">04 / ALOQA</div><div className="contact-content"><div><h2>Birgalikda nimadir<br /><span className="gradient-text">ajoyib yaratamiz.</span></h2><p>Yangi g‘oya yoki loyiha bormi? Men bilan bog‘laning.</p></div><a className="contact-button" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer"><Github size={19} /> GitHub orqali bog‘lanish <ArrowUpRight size={18} /></a></div></div></section>
+        <section className="github-section reveal-section"><div className="section-wrap"><div className="section-kicker">{t.githubK}</div><div className="stack-heading"><h2>{t.githubH}</h2><a className="text-link" href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer">GitHub <ExternalLink size={14} /></a></div>{statsLoading ? <p className="stats-note">{t.loading}</p> : stats ? <div className="stats-grid"><div className="stat-card"><Code2 /><strong>{stats.repos}</strong><span>{t.repos}</span></div><div className="stat-card"><Github /><strong>{stats.followers}</strong><span>{t.followers}</span></div><div className="stat-card"><Star /><strong>{stats.stars}</strong><span>{t.stars}</span></div><div className="stat-card"><GitFork /><strong>{stats.forks}</strong><span>{t.forks}</span></div></div> : <p className="stats-note">{t.unavailable} <a href="https://github.com/bekruzbek-dev" target="_blank" rel="noreferrer">GitHub ↗</a></p>}</div></section>
+
+        <section className="terminal-section reveal-section"><div className="section-wrap"><div className="section-kicker">{t.terminalK}</div><div className="stack-heading"><h2>{t.terminalH}</h2><p>{t.terminalHint}</p></div><div className="terminal-panel"><div className="terminal-top"><span><i /> <i /> <i /></span><b>behruzbek@eraliyev-tech:~</b><Terminal size={15} /></div><div className="terminal-output" aria-live="polite">{terminalLines.map((line, index) => <div key={index} className={line.startsWith(">") ? "terminal-command" : ""}>{line}</div>)}</div><form className="terminal-form" onSubmit={runCommand}><label htmlFor="terminal-input">❯</label><input id="terminal-input" value={terminalInput} onChange={event => setTerminalInput(event.target.value)} placeholder={t.terminalPlaceholder} autoComplete="off" /><button type="submit">{t.run}</button></form></div></div></section>
+
+        <section className="contact-section reveal-section" id="contact"><div className="section-wrap contact-inner"><div className="section-kicker">{t.contactK}</div><div className="contact-content"><div><h2>{t.contactH}<br /><span className="gradient-text">{t.contactGradient}</span></h2><p>{t.contactP}</p></div><form className="contact-form" onSubmit={submitContact}><label>{t.name}<input name="name" required maxLength={80} /></label><label>{t.email}<input name="email" type="email" required maxLength={120} /></label><label>{t.message}<textarea name="message" required rows={4} maxLength={2000} /></label><button className="contact-button" type="submit"><Mail size={17} /> {t.send} <Send size={16} /></button><small>{t.formNote}</small></form></div></div></section>
       </main>
-      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">E<span>.</span></span><span>ERALIYEV <b>TECH</b></span></a><span>© {new Date().getFullYear()} ERALIYEV TECH. Barcha huquqlar himoyalangan.</span><a href="#home" className="back-top">YUQORIGA ↑</a></footer>
+      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">E<span>.</span></span><span>ERALIYEV <b>TECH</b></span></a><span>© {new Date().getFullYear()} ERALIYEV TECH. {t.footer}</span><a href="#home" className="back-top">{t.back} ↑</a></footer>
+
+      {activeProject && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveProject(null); }}><motion.div className="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title" initial={{ opacity: 0, y: 22, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }}><button className="modal-close" type="button" onClick={() => setActiveProject(null)} aria-label={t.close}><X /></button><div className={"project-art " + activeProject.tone}><div className="art-orb" /><div className="art-symbol"><Layers3 /></div></div><div className="project-type">{activeProject.type}</div><h2 id="case-title">{activeProject.name}</h2><p>{activeProject.detail}</p><div className="tag-row">{activeProject.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a className="button button-primary" href={activeProject.href} target="_blank" rel="noreferrer">{t.view} <ExternalLink size={16} /></a></motion.div></div>}
     </div>
   );
 }
