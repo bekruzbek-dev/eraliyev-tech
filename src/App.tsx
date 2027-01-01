@@ -11,7 +11,8 @@ const projects = [
 const skills = ["React", "TypeScript", "JavaScript", "HTML & CSS", "Tailwind CSS", "Supabase", "Git & GitHub", "Cloudflare"];
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);\n  const [lightMode, setLightMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
   return (
