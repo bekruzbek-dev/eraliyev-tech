@@ -85,7 +85,7 @@ const journey = [{year:"2024 — 2025",title:"Web development foundations",desc:
 const achievements = [{title:"7-MAKTAB",type:"Project milestone",desc:"Maktab uchun raqamli platforma ustida ishlash."},{title:"ITEX EDU",type:"Project milestone",desc:"Ta’limga yo‘naltirilgan web loyiha."},{title:"OVOZ",type:"Product concept",desc:"O‘zbek tiliga ustuvorlik beruvchi texnologik g‘oya."}];
 const copy = {
   uz: {
-    nav: ["Men haqimda", "Texnologiyalar", "Loyihalar"], contact: "Bog‘lanish", eyebrow: "MUSTAQIL DASTURCHI · UZBEKISTAN",
+    nav: ["Men haqimda", "Texnologiyalar", "Loyihalar", "Xizmatlar"], contact: "Bog‘lanish", eyebrow: "MUSTAQIL DASTURCHI · UZBEKISTAN",
     h1a: "G‘oyalarni", h1b: "raqamli tajribaga", h1c: "aylantiraman", hero: "Men Behruzbek — zamonaviy va qulay web mahsulotlar yaratishga qiziqadigan Full-stack Developer.",
     projects: "Loyihalarni ko‘rish", aboutK: "01 / MEN HAQIMDA", aboutH: "Texnologiya —", aboutMuted: "imkoniyatlar maydoni.",
     aboutP1: "Har bir loyiha ortida muammoni tushunish, sodda yechim topish va foydalanuvchiga yoqimli tajriba yaratish turadi. Men aynan shu jarayonni yaxshi ko‘raman.",
@@ -99,7 +99,7 @@ const copy = {
     journey: "Doimiy o‘rganish va amaliy loyihalar orqali rivojlanaman.", footer: "Barcha huquqlar himoyalangan.", back: "YUQORIGA", ready: "Ready to build"
   },
   en: {
-    nav: ["About", "Tech stack", "Projects"], contact: "Contact", eyebrow: "INDEPENDENT DEVELOPER · UZBEKISTAN",
+    nav: ["About", "Tech stack", "Projects", "Services"], contact: "Contact", eyebrow: "INDEPENDENT DEVELOPER · UZBEKISTAN",
     h1a: "Turning ideas", h1b: "into digital", h1c: "experiences", hero: "I'm Behruzbek — a Full-stack Developer interested in building modern, useful web products.",
     projects: "Explore projects", aboutK: "01 / ABOUT ME", aboutH: "Technology is", aboutMuted: "a field of possibilities.",
     aboutP1: "Behind every project is the work of understanding a problem, finding a simple solution, and creating a pleasant user experience. That's the process I enjoy.",
@@ -237,7 +237,7 @@ function App() {
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">E<span>.</span></span><span>ERALIYEV <b>TECH</b></span></a>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <a href="#about" onClick={closeMenu}>{t.nav[0]}</a><a href="#stack" onClick={closeMenu}>{t.nav[1]}</a><a href="#projects" onClick={closeMenu}>{t.nav[2]}</a>
+          <a href="#about" onClick={closeMenu}>{t.nav[0]}</a><a href="#stack" onClick={closeMenu}>{t.nav[1]}</a><a href="#projects" onClick={closeMenu}>{t.nav[2]}</a><a href="#services" onClick={closeMenu}>{t.nav[3]}</a>
           <button className="language-toggle" type="button" onClick={() => setLang(lang === "uz" ? "en" : "uz")} aria-label="Change language"><Globe2 size={15} /> {lang.toUpperCase()}</button>
           <button className="theme-toggle" type="button" aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"} onClick={() => setLightMode(!lightMode)}>{lightMode ? <Moon size={16} /> : <Sun size={16} />}<span>{lightMode ? "Dark" : "Light"}</span></button>
           <a className="nav-contact" href="#contact" onClick={closeMenu}>{t.contact} <ArrowUpRight size={15} /></a>
@@ -270,6 +270,41 @@ function App() {
         </motion.section>
 
         <section className="stack-section reveal-section" id="stack"><div className="section-wrap"><div className="section-kicker">{t.stackK}</div><div className="stack-heading"><h2>{t.stackH}</h2><p>{t.stackP}</p></div><div className="skill-grid">{skills.map((skill, i) => <motion.button type="button" className={selectedSkill === skill ? "skill-card skill-selected" : "skill-card"} key={skill} onClick={() => setSelectedSkill(skill)} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .045 }}><span className="skill-index">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={15} /></motion.button>)}</div><div className="skill-detail"><strong>{selectedSkill}</strong><span>{skillInfo[selectedSkill]}</span></div></div></section>
+
+
+        <section className="services-section reveal-section" id="services">
+          <div className="section-wrap">
+            <div className="section-kicker">04 / SERVICES & PRICING</div>
+            <div className="stack-heading">
+              <div><h2>{lang === "uz" ? "Xizmatlarim va narxlar." : "Services & pricing."}</h2><p>{lang === "uz" ? "Har bir loyiha vazifasi va murakkabligiga qarab kelishiladi. Quyidagilar boshlang‘ich narxlar." : "Every project is scoped individually. Prices below are starting estimates."}</p></div>
+            </div>
+            <div className="services-grid">
+              <article className="service-card">
+                <div className="service-icon"><Bot /></div><span className="service-number">01 / TELEGRAM</span>
+                <h3>{lang === "uz" ? "Telegram bot yaratish" : "Telegram bot development"}</h3>
+                <p>{lang === "uz" ? "Buyurtma, murojaat, bron qilish, avtomatik xabarlar va oddiy admin boshqaruvi." : "Orders, enquiries, bookings, automated notifications and simple admin controls."}</p>
+                <strong className="service-price">{lang === "uz" ? "700 000 so‘mdan" : "From UZS 700,000"}</strong>
+                <small>{lang === "uz" ? "Oddiy funksiyalar paketi" : "Basic feature package"}</small>
+              </article>
+              <article className="service-card service-featured">
+                <div className="service-icon"><Globe2 /></div><span className="service-number">02 / CAFE & RESTAURANT</span>
+                <h3>{lang === "uz" ? "Kafe va restoran sayti" : "Cafe & restaurant website"}</h3>
+                <p>{lang === "uz" ? "Menyu, taomlar katalogi, ish vaqti, manzil, aloqa va Telegram orqali buyurtma." : "Menu, food catalogue, opening hours, location, contact and Telegram ordering."}</p>
+                <strong className="service-price">{lang === "uz" ? "1 200 000 so‘mdan" : "From UZS 1,200,000"}</strong>
+                <small>{lang === "uz" ? "Moslashuvchan, mobilga mos sayt" : "Responsive, mobile-friendly website"}</small>
+              </article>
+              <article className="service-card">
+                <div className="service-icon"><Layers3 /></div><span className="service-number">03 / E-COMMERCE</span>
+                <h3>{lang === "uz" ? "Internet do‘kon yaratish" : "Online store development"}</h3>
+                <p>{lang === "uz" ? "Mahsulotlar katalogi, qidiruv, savatcha, buyurtma formasi va boshqaruv imkoniyatlari." : "Product catalogue, search, cart, order form and management features."}</p>
+                <strong className="service-price">{lang === "uz" ? "2 500 000 so‘mdan" : "From UZS 2,500,000"}</strong>
+                <small>{lang === "uz" ? "Boshlang‘ich internet do‘kon paketi" : "Starter e-commerce package"}</small>
+              </article>
+            </div>
+            <p className="services-note">{lang === "uz" ? "* Narxlar boshlang‘ich taxminiy qiymat. To‘lov tizimi, domen, hosting, server va murakkab integratsiyalar alohida hisoblanadi. Yakuniy narx vazifa kelishilgach belgilanadi." : "* Starting estimates only. Payment integrations, domain, hosting, server and advanced integrations are quoted separately. Final pricing is agreed after reviewing the requirements."}</p>
+            <a className="button button-primary services-cta" href="#contact">{lang === "uz" ? "Loyiha haqida gaplashamiz" : "Discuss a project"} <ArrowUpRight size={17}/></a>
+          </div>
+        </section>
 
         <section className="setup-section reveal-section" id="setup">
           <div className="section-wrap">
