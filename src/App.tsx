@@ -284,55 +284,55 @@ function App() {
                 <h3>{lang === "uz" ? "Telegram bot yaratish" : "Telegram bot development"}</h3>
                 <p>{lang === "uz" ? "Buyurtma, murojaat, bron, avtomatik xabarlar va oddiy admin boshqaruvi." : "Orders, enquiries, bookings, automated messages and basic admin controls."}</p>
                 <strong className="service-price">{lang === "uz" ? "300 000 so‘mdan" : "From UZS 300,000"}</strong><small>{lang === "uz" ? "Oddiy bot paketi" : "Basic bot package"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card service-featured">
                 <div className="service-icon"><Globe2 /></div><span className="service-number">02 / CAFE & RESTAURANT</span>
                 <h3>{lang === "uz" ? "Kafe va restoran sayti" : "Cafe & restaurant website"}</h3>
                 <p>{lang === "uz" ? "Raqamli menyu, taomlar, ish vaqti, manzil, aloqa va buyurtma." : "Digital menu, dishes, opening hours, location, contact and ordering."}</p>
                 <strong className="service-price">{lang === "uz" ? "500 000 so‘mdan" : "From UZS 500,000"}</strong><small>{lang === "uz" ? "Mobilga mos sayt" : "Mobile-friendly website"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Layers3 /></div><span className="service-number">03 / E-COMMERCE</span>
                 <h3>{lang === "uz" ? "Internet do‘kon" : "Online store"}</h3>
                 <p>{lang === "uz" ? "Mahsulot katalogi, qidiruv, savatcha va buyurtma formasi." : "Product catalogue, search, shopping cart and order form."}</p>
                 <strong className="service-price">{lang === "uz" ? "1 000 000 so‘mdan" : "From UZS 1,000,000"}</strong><small>{lang === "uz" ? "Boshlang‘ich do‘kon paketi" : "Starter store package"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Code2 /></div><span className="service-number">04 / LANDING PAGE</span>
                 <h3>{lang === "uz" ? "Landing page" : "Landing page"}</h3>
                 <p>{lang === "uz" ? "Bitta mahsulot, xizmat yoki tadbir uchun reklama va tanishtiruv sahifasi." : "A promotional page for one product, service or event."}</p>
                 <strong className="service-price">{lang === "uz" ? "350 000 so‘mdan" : "From UZS 350,000"}</strong><small>{lang === "uz" ? "Bir sahifali sayt" : "Single-page website"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Monitor /></div><span className="service-number">05 / BUSINESS WEBSITE</span>
                 <h3>{lang === "uz" ? "Kompaniya sayti" : "Business website"}</h3>
                 <p>{lang === "uz" ? "Kompaniya haqida, xizmatlar, jamoa, portfolio va aloqa sahifalari." : "About, services, team, portfolio and contact pages."}</p>
                 <strong className="service-price">{lang === "uz" ? "700 000 so‘mdan" : "From UZS 700,000"}</strong><small>{lang === "uz" ? "Ko‘p sahifali sayt" : "Multi-page website"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Laptop /></div><span className="service-number">06 / PORTFOLIO</span>
                 <h3>{lang === "uz" ? "Shaxsiy portfolio sayti" : "Personal portfolio website"}</h3>
                 <p>{lang === "uz" ? "Mutaxassis yoki ijodkor uchun ishlar, tajriba va aloqa sahifasi." : "A personal showcase for work, experience and contact details."}</p>
                 <strong className="service-price">{lang === "uz" ? "300 000 so‘mdan" : "From UZS 300,000"}</strong><small>{lang === "uz" ? "Portfolio boshlang‘ich paketi" : "Starter portfolio package"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Layers3 /></div><span className="service-number">07 / ADMIN PANEL</span>
                 <h3>{lang === "uz" ? "Admin panel va boshqaruv" : "Admin panel & dashboard"}</h3>
                 <p>{lang === "uz" ? "Ma’lumotlarni ko‘rish, qo‘shish, tahrirlash va boshqarish interfeysi." : "An interface to view, add, edit and manage business data."}</p>
                 <strong className="service-price">{lang === "uz" ? "900 000 so‘mdan" : "From UZS 900,000"}</strong><small>{lang === "uz" ? "Vazifaga qarab" : "Depending on scope"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Sparkles /></div><span className="service-number">08 / REDESIGN</span>
                 <h3>{lang === "uz" ? "Sayt dizaynini yangilash" : "Website redesign"}</h3>
                 <p>{lang === "uz" ? "Mavjud sayt ko‘rinishini zamonaviylashtirish va mobilga moslash." : "Modernize an existing website and improve mobile layout."}</p>
                 <strong className="service-price">{lang === "uz" ? "250 000 so‘mdan" : "From UZS 250,000"}</strong><small>{lang === "uz" ? "Kichik dizayn yangilash" : "Small design refresh"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
               <article className="service-card">
                 <div className="service-icon"><Search /></div><span className="service-number">09 / WEBSITE CARE</span>
                 <h3>{lang === "uz" ? "Saytni sozlash va texnik yordam" : "Website setup & support"}</h3>
                 <p>{lang === "uz" ? "Matn va rasmlarni yangilash, kichik xatolarni tuzatish va joylashtirishga ko‘mak." : "Content updates, small fixes and help with deployment."}</p>
                 <strong className="service-price">{lang === "uz" ? "150 000 so‘mdan" : "From UZS 150,000"}</strong><small>{lang === "uz" ? "Kichik ishlar uchun" : "For small tasks"}</small>
-              </article>
+              <a className="service-order" href="#contact">{lang === "uz" ? "Buyurtma berish" : "Order now"} <ArrowUpRight size={15}/></a></article>
             </div>
             <p className="services-note">{lang === "uz" ? "* Narxlar boshlang‘ich taxminiy qiymat. To‘lov tizimi, domen, hosting, server, kontent tayyorlash va murakkab integratsiyalar alohida hisoblanishi mumkin. Yakuniy narx ish hajmi kelishilgach belgilanadi." : "* Prices are starting estimates. Payment systems, domain, hosting, server, content production and advanced integrations may cost extra. Final pricing is agreed after scoping."}</p>
             <a className="button button-primary services-cta" href="#contact">{lang === "uz" ? "Buyurtma berish / Bog‘lanish" : "Request a project"} <ArrowUpRight size={17}/></a>
