@@ -145,7 +145,7 @@ function App() {
     const message = String(data.get("message") ?? "").trim();
     const subject = encodeURIComponent("ERALIYEV TECH — Portfolio contact");
     const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
-    window.location.href = "mailto:hello@eraliyev.dev?subject=" + subject + "&body=" + body;
+    window.location.href = "mailto:?subject=" + subject + "&body=" + body;
   };
 
   return (
