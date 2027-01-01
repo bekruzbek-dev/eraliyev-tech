@@ -283,21 +283,21 @@ function App() {
                 <div className="service-icon"><Bot /></div><span className="service-number">01 / TELEGRAM</span>
                 <h3>{lang === "uz" ? "Telegram bot yaratish" : "Telegram bot development"}</h3>
                 <p>{lang === "uz" ? "Buyurtma, murojaat, bron qilish, avtomatik xabarlar va oddiy admin boshqaruvi." : "Orders, enquiries, bookings, automated notifications and simple admin controls."}</p>
-                <strong className="service-price">{lang === "uz" ? "700 000 so‘mdan" : "From UZS 700,000"}</strong>
+                <strong className="service-price">{lang === "uz" ? "300 000 so‘mdan" : "From UZS 300,000"}</strong>
                 <small>{lang === "uz" ? "Oddiy funksiyalar paketi" : "Basic feature package"}</small>
               </article>
               <article className="service-card service-featured">
                 <div className="service-icon"><Globe2 /></div><span className="service-number">02 / CAFE & RESTAURANT</span>
                 <h3>{lang === "uz" ? "Kafe va restoran sayti" : "Cafe & restaurant website"}</h3>
                 <p>{lang === "uz" ? "Menyu, taomlar katalogi, ish vaqti, manzil, aloqa va Telegram orqali buyurtma." : "Menu, food catalogue, opening hours, location, contact and Telegram ordering."}</p>
-                <strong className="service-price">{lang === "uz" ? "1 200 000 so‘mdan" : "From UZS 1,200,000"}</strong>
+                <strong className="service-price">{lang === "uz" ? "500 000 so‘mdan" : "From UZS 500,000"}</strong>
                 <small>{lang === "uz" ? "Moslashuvchan, mobilga mos sayt" : "Responsive, mobile-friendly website"}</small>
               </article>
               <article className="service-card">
                 <div className="service-icon"><Layers3 /></div><span className="service-number">03 / E-COMMERCE</span>
                 <h3>{lang === "uz" ? "Internet do‘kon yaratish" : "Online store development"}</h3>
                 <p>{lang === "uz" ? "Mahsulotlar katalogi, qidiruv, savatcha, buyurtma formasi va boshqaruv imkoniyatlari." : "Product catalogue, search, cart, order form and management features."}</p>
-                <strong className="service-price">{lang === "uz" ? "2 500 000 so‘mdan" : "From UZS 2,500,000"}</strong>
+                <strong className="service-price">{lang === "uz" ? "1 000 000 so‘mdan" : "From UZS 1,000,000"}</strong>
                 <small>{lang === "uz" ? "Boshlang‘ich internet do‘kon paketi" : "Starter e-commerce package"}</small>
               </article>
             </div>
